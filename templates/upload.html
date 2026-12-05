@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diagnose — SkinScan AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="main-nav">
+    <div class="logo">🔬 SkinScan AI</div>
+    <ul class="nav-links">
+    <li><a href="/">Welcome Page</a></li>
+    <li><a href="/home">Home</a></li>
+    <li><a href="/upload" class="active">Diagnose</a></li>
+  </ul>
+  </nav>
+
+  
+  <!-- UPLOAD PAGE -->
+  <div id="uploadPage">
+    <main class="upload-main">
+      <div class="upload-card">
+        <h2>Upload Skin Image</h2>
+        <p class="sub">Choose a clear, close-up image of the affected skin area.</p>
+
+
+<div class="upload-box" id="uploadBox">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div id="uploadPlaceholder">
+        <div class="upload-icon">📁</div>
+        <p>Click to upload image</p>
+        <span>JPG, PNG, jpeg supported</span>
+      </div>
+      <img id="previewImg" src="" alt="" style="display:none;">
+    </div>
+    
+    <button class="btn-predict" id="predictBtn" disabled>Predict</button>
+  </div>
+</main>
+  </div>
+
+
+  <!-- RESULT PAGE -->
+  <div id="resultPage" style="display:none;">
+    <main class="result-main">
+      <div class="result-card">
+        <h2>Diagnosis Result</h2>
+
+
+<!-- disclaimer -->
+    <div class="disclaimer">
+      ⚠️ This result is for guidance only and is not a final medical diagnosis. Please consult a certified dermatologist.
+    </div>
+
+    <div class="result-body">
+      <div class="result-image-wrap">
+        <img id="resultImg" src="" alt="Uploaded Image">
+      </div>
+
+      <div class="result-info">
+        <div class="result-disease-box">
+          <span class="result-label">Detected Condition</span>
+          <div class="result-disease" id="resultDisease">—</div>
+        </div>
+
+        <div class="result-confidence-box">
+          <span class="result-label">Confidence</span>
+          <div class="result-confidence-val" id="resultConfidence">—</div>
+        </div>
+
+        <div class="result-bars-box">
+          <span class="result-label">All Predictions</span>
+          <div id="allBars"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- advice button -->
+    <button class="btn-advice" onclick="showAdvice()">View Advice →</button>
+
+    <button class="btn-again" onclick="tryAgain()">← Try Another Image</button>
+  </div>
+</main>
+  </div>
+ <!-- ADVICE PAGE -->
+<div id="advicePage" style="display:none;">
+  <main class="result-main">
+    <div class="result-card advice-card">
+      <h2>General Advice</h2>
+
+      <div class="disclaimer">
+        ⚠️ This advice is for general guidance only. Please consult a certified dermatologist for proper diagnosis and treatment.
+      </div>
+
+      <div class="advice-layout">
+        <div class="advice-image">
+          <img src="{{ url_for('static', filename='advice_page.png') }}" alt="Skin care advice">
+        </div>
+
+        <div class="advice-box">
+          <div class="advice-title">💡 Advice</div>
+          <ul class="advice-text" id="adviceText"></ul>
+        </div>
+      </div>
+
+      <button class="btn-again" onclick="backToResult()">← Back to Result</button>
+    </div>
+  </main>
+</div>
+  <!-- LOADING -->
+  <div id="loadingPage" style="display:none;">
+    <main class="loading-main">
+      <div class="spinner"></div>
+      <p>Analyzing your image...</p>
+    </main>
+  </div>
+  <footer>
+    <p>Fatma Saif Eleslam &nbsp;|&nbsp; Arab Open University, Egypt &nbsp;|&nbsp; Supervised by Dr. Amira Mohamed</p>
+  </footer>
+ <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

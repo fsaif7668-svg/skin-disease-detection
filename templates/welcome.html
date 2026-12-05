@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Welcome Page — SkinScan AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <nav class="welcome-nav">
+    <div class="logo">🔬 SkinScan AI</div>
+
+    <ul class="nav-links">
+      <li><a href="/" class="active">Welcome Page</a></li>
+      <li><a href="/home">Home</a></li>
+      <li><a href="/upload">Diagnose</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero-welcome">
+    <div class="hero-dark"></div>
+
+    <div class="hero-title">
+      <h1>AI<br>SkinScan</h1>
+    </div>
+
+    <div class="hero-bottom-text">
+      <p>Upload a clear skin image for instant AI-based skin disease prediction.</p>
+    </div>
+
+    <a href="/home" class="hero-btn" onclick="goHome(event)">Get Started →</a>
+  </section>
+
+  <script>
+    function goHome(event) {
+      event.preventDefault();
+      document.body.classList.add("page-exit");
+
+      setTimeout(() => {
+        window.location.href = "/home";
+      }, 450);
+    }
+  </script>
+</body>
+</html>
